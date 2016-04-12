@@ -19,6 +19,7 @@
 对于location中定义的是外部client请求, 内部请求指的是比如rewrite, error_page等指令定义的.
 
 - error_page: 定义错误页面. 注意: 并不是给client直接返回错误页面, 而是在内部发起一个新的请求. 比如:
+
 	```
 	server {
 	server_name website.com;
@@ -31,6 +32,7 @@
 	}	
 	```
 - rewrite: rewrite需要注意一个问题. **避免出现死循环**. 当然,nginx会检测死循环,默认死循环10次,之后就会抛出500错误.
+
 	rewrite指令如下:
 	![rewrite指令-1](attachment/img/4/rewrite-1.png)
 	![rewrite指令-2](attachment/img/4/rewrite-2.png)
@@ -86,4 +88,4 @@ if语句支持的操作符:
 #### empty_gif
 - 说明: 从内存中创建个1*1的gif文件
 
-# <font color="red">后续内容看文档</font>
+# <font color="red">后续内容太多, 不列举了, 直接看文档</font>
