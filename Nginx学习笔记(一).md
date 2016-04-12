@@ -42,6 +42,7 @@
 安装过程中的任何异常可以在源码目录 objs/autoconf.err 文件记录
 
 7. 配置环境变量. 在/etc/profile文件中添加
+	
 	```
 	NGINX_HOME=/usr/local/nginx
 	PATH=$PATH:$NGINX_HOME/sbin
@@ -87,4 +88,5 @@ nginx操作命令通过 -s 来指定:
 可以通过 `nginx -t` 来验证配置文件的有效性
 
 nginx -V: 显示nginx版本以及**配置参数**
+
 nginx -g: 添加其他的配置项
