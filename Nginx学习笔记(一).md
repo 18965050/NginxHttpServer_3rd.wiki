@@ -1,6 +1,8 @@
 ## 安装Nginx
 如果我们从源码进行nginx的安装, 安装步骤如下:
+
 1. 确认安装gcc  
+
 2. 安装pcre(Perl Compatible Regular Expression), 这是由于nginx rewrite和HTTP模块会使用到正则
 	```
 	yum list installed|grep pcre			#确认pcre是否安装
@@ -9,6 +11,7 @@
 	yum install pcre						#安装pcre 
 	yum install pcre-devel					#安装pcre-devel
 	```
+
 3. 安装zlib
 	```
 	yum list installed|grep zlib			#确认zlib是否安装
@@ -17,6 +20,7 @@
 	yum install zlib						#安装zlib
 	yum install zlib-devel					#安装zlib-devel
 	```
+
 4. 安装openssl
 	```
 	yum list installed|grep openssl			#确认openssl是否安装
@@ -25,13 +29,16 @@
 	yum install openssl						#安装openssl
 	yum install openssl-devel				#安装openssl-devel
 	```	
+
 5. 下载并解压缩nginx源码包, 这里使用的是 nginx-1.8.0.tar.gz
+
 6. 配置(configuration), 编译(compilation)和安装(installation),这里我们采用默认方式
 	```
 	configure
 	make
 	make install
 	```
+
 安装过程中的任何异常可以在源码目录 objs/autoconf.err 文件记录
 
 7. 配置环境变量. 在/etc/profile文件中添加
