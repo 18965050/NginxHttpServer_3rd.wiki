@@ -1,5 +1,6 @@
 ## HTTP 配置
 HTTP 模块是Nignx中的一个基础模块, 也是最重要的一个模块
+
 HTTP 模块包含三个部分:
 - http: 顶层block
 - server: 放在http block中, 代表虚拟主机(virtual host)配置
@@ -20,6 +21,7 @@ HTTP 模块包含三个部分:
 	- spdy: 当nginx spdy模块存在,则激活*spdy*协议
 	- proxy_protocol: 对所有连接激活*PROXY*协议
 - 示例
+
 	```
 	listen 192.168.1.1:80;
 	listen 127.0.0.1;
@@ -45,6 +47,7 @@ HTTP 模块包含三个部分:
 - 范围: server
 - 格式: server_name hostname1 [hostname2…];
 - 示例：
+
 	```
 	server_name www.website.com;
 	server_name www.website.com website.com;
@@ -80,6 +83,7 @@ HTTP 模块包含三个部分:
 
 	当请求的资源不存在时, 会在请求链接加.html再次请求; 还不存在,加.php再次请求;以此类推. 直到最后,通过proxy location
 	```
+
 #### keepalive_requests
 - 说明:　对于一个连接支持的最大请求数. 默认100;
 - 范围: http, server, location
@@ -177,6 +181,7 @@ HTTP 模块包含三个部分:
 
 #### types
 - 说明: 用于建立MIME type和文件扩展名之间的关联. MIME type被设置为HTTP响应的头中, 用于浏览器对资源的处理. 比如一个资源MIME type为 application/pdf, 这浏览器会找相应的pdf插件来打开这个文件, 而不仅仅是下载文件. types可以被覆盖. 比如下面的代码:
+
 	```
 	http {
 		include mime.types;
@@ -213,6 +218,7 @@ HTTP 模块包含三个部分:
 
 #### limit_except
 - 说明: 除了HTTP某个method访问方式外, 其他都禁止(抛出 403 Forbidden 错误码). 比如
+
 	```
 	#对/admin的访问只能是GET方式, 且只允许192.168.1.0/24网段访问
 	location /admin/ {
